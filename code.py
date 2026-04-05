@@ -3,18 +3,22 @@ from tkinter import *
 from tkinter import messagebox
 
 # ---------------- GLOBAL VARIABLES ----------------
-hire_details = []
-total_entries = 0
+hire_details = []   # Stores all records
+total_entries = 0   # Counts total number of entries
+
 
 # ---------------- FUNCTIONS ----------------
 
+# Quit application
 def quit_app():
     main_window.destroy()
 
-# Add (append) data only
+
+# ---------------- ADD ENTRY ----------------
 def append_name():
     global hire_details, total_entries
 
+    # Get all user inputs from the entry boxes
     name = entry_full_name.get()
     receipt = entry_receipt_number.get()
     item = entry_items_hired.get()
@@ -22,15 +26,17 @@ def append_name():
     date_hired = entry_date_hired.get()
     return_date = entry_date_return.get()
 
-    # Validation
+    # Validate the input data before adding it to the list
     if not check_input(name, receipt, item, quantity, return_date):
         return
 
-    # Append ONLY (no printing yet)
+    # Store the data as a list inside the main hire_details list
     hire_details.append([name, receipt, item, quantity, date_hired, return_date])
+
+    # Increase total number of entries
     total_entries += 1
 
-    # Clear fields after appending
+    # Clear all input fields for next entry
     entry_full_name.delete(0, END)
     entry_receipt_number.delete(0, END)
     entry_items_hired.delete(0, END)
@@ -38,11 +44,13 @@ def append_name():
     entry_date_hired.delete(0, END)
     entry_date_return.delete(0, END)
 
-# Print all appended data
+
+# ---------------- PRINT TABLE ----------------
 def entry_print():
     refresh_table()
 
-# Clear input fields (optional separate use)
+
+# ---------------- CLEAR INPUTS ----------------
 def clear_fields():
     entry_full_name.delete(0, END)
     entry_receipt_number.delete(0, END)
@@ -51,33 +59,53 @@ def clear_fields():
     entry_date_hired.delete(0, END)
     entry_date_return.delete(0, END)
 
-# Delete row
+
+# ---------------- DELETE ROW ----------------
 def delete_row():
     global hire_details, total_entries
 
     try:
+        # Get row number from user
         row = int(entry_row.get())
+
+        # Remove the selected record
         hire_details.pop(row)
+
+        # Decrease total entries
         total_entries -= 1
+
+        # Refresh table display
         refresh_table()
+
     except:
         messagebox.showerror("Error", "Invalid row number")
 
-# Refresh table
+
+# ---------------- REFRESH TABLE ----------------
 def refresh_table():
+
+    # Remove old table data (prevents duplication)
     for widget in main_window.grid_slaves():
         if int(widget.grid_info()["row"]) > 8:
             widget.destroy()
 
+    # Display updated data
     for i, data in enumerate(hire_details):
+
+        # Display row number
         Label(main_window, text=i).grid(column=0, row=i+9)
+
+        # Display each column value
         for j, value in enumerate(data):
             Label(main_window, text=value).grid(column=j+1, row=i+9)
 
-# UI setup
+
+# ---------------- UI SETUP ----------------
 def setup_buttons():
     global entry_full_name, entry_receipt_number, entry_items_hired
     global entry_number_hired, entry_row, entry_date_hired, entry_date_return
+
+    # Create labels and entry boxes for user input
 
     Label(main_window, text="Customer Name").grid(column=0, row=2)
     entry_full_name = Entry(main_window)
@@ -103,12 +131,14 @@ def setup_buttons():
     entry_date_return = Entry(main_window)
     entry_date_return.grid(column=2, row=7)
 
-    Label(main_window, text="Row ").grid(column=3, row=5)
+    # Row input for delete
+    Label(main_window, text="Row").grid(column=3, row=5)
     entry_row = Entry(main_window)
     entry_row.grid(column=4, row=5)
 
-    Button(main_window, text="Print", command=entry_print).grid(column=4, row=2)
+    # Buttons
     Button(main_window, text="Append Details", command=append_name).grid(column=3, row=2)
+    Button(main_window, text="Print", command=entry_print).grid(column=4, row=2)
     Button(main_window, text="Delete Row", command=delete_row).grid(column=5, row=5)
     Button(main_window, text="Quit", command=quit_app).grid(column=6, row=7)
 
@@ -117,31 +147,39 @@ def setup_buttons():
     for i, h in enumerate(headers):
         Label(main_window, text=h, font='bold').grid(column=i, row=8)
 
-# Validation function
+
+# ---------------- VALIDATION ----------------
 def check_input(name, receipt, item, quantity, return_date):
+
+    # Check empty fields
     if name == "" or receipt == "" or item == "" or quantity == "" or return_date == "":
         messagebox.showerror("Input Error", "All fields must be filled in")
         return False
 
+    # Name must contain only letters
     if not name.replace(" ", "").isalpha():
         messagebox.showerror("Input Error", "Customer name must contain letters only")
         return False
 
+    # Receipt must be numbers only
     if not receipt.isdigit():
         messagebox.showerror("Input Error", "Receipt number must be numbers only")
         return False
 
+    # Item must contain only letters
     if not item.replace(" ", "").isalpha():
         messagebox.showerror("Input Error", "Item must contain letters only")
         return False
 
+    # Quantity must be numeric
     if not quantity.isdigit():
         messagebox.showerror("Input Error", "Quantity must be a number")
         return False
 
     return True
 
-# Main
+
+# ---------------- MAIN ----------------
 def main():
     global main_window
 
@@ -149,7 +187,7 @@ def main():
     main_window.title("Hire System")
 
     setup_buttons()
-
     main_window.mainloop()
+
 
 main()

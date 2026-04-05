@@ -38,7 +38,6 @@ def append_name():
     entry_date_hired.delete(0, END)
     entry_date_return.delete(0, END)
 
-
 # Print all appended data
 def entry_print():
     refresh_table()

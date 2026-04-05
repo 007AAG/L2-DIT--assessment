@@ -5,7 +5,6 @@ def quit():
 
 def entry_print():
     global hire_details, total_entries
-    
     for widget in main_window.grid_slaves():
         if int(widget.grid_info()["row"]) >= 8:
             widget.destroy()
@@ -31,7 +30,6 @@ def append_name():
     entry_number_hired.delete(0,'end')
     total_entries += 1
     entry_print()  
-
 
 def delete_row():
     global hire_details, total_entries, entry_row
@@ -82,5 +80,5 @@ def main():
     main_window = Tk()
     setup_buttons()
     main_window.mainloop()
-    
+
 main()

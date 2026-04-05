@@ -103,6 +103,28 @@ def setup_buttons():
     for i, h in enumerate(headers):
         Label(main_window, text=h, font='bold').grid(column=i, row=8)
 
+def check_input(name, receipt, item, quantity, return_date):
+    if name == "" or receipt == "" or item == "" or quantity == "" or return_date == "":
+        messagebox.showerror("Input Error", "All fields must be filled in")
+        return False
+
+    if not name.replace(" ", "").isalpha():
+        messagebox.showerror("Input Error", "Customer name must contain letters only")
+        return False
+
+    if not receipt.isdigit():
+        messagebox.showerror("Input Error", "Receipt number must be numbers only")
+        return False
+
+    if not item.replace(" ", "").isalpha():
+        messagebox.showerror("Input Error", "Item must contain letters only")
+        return False
+
+    if not quantity.isdigit():
+        messagebox.showerror("Input Error", "Quantity must be a number")
+        return False
+
+    return True
 
 def main():
     global main_window

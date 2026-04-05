@@ -148,9 +148,6 @@ def main():
 
     main_window = Tk()
     main_window.title("Hire System")
-
     setup_buttons()
-
     main_window.mainloop()
-
 main()

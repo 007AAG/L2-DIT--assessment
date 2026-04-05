@@ -81,5 +81,6 @@ def main():
     total_entries = 0
     main_window = Tk()
     setup_buttons()
-
+    main_window.mainloop()
+    
 main()
